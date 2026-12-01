@@ -82,6 +82,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-height: 42px;
   font-weight: 800;
   font-size: 16px;
   letter-spacing: -0.02em;
@@ -511,7 +512,8 @@
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
 }
 
-.rv.in {
+.rv.in,
+.rv:focus-within {
   opacity: 1;
   transform: none;
 }
@@ -601,6 +603,23 @@ footer a {
 
   .ib {
     display: grid;
+  }
+
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (scripting: none) {
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+
+  .pr div::before {
+    transform: scaleX(1);
   }
 }
 

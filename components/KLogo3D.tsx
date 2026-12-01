@@ -1,5 +1,3 @@
-"use client";
-
 import { heroContent } from "@/lib/content";
 
 const LAYER_COUNT = 16;
