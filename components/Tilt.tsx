@@ -11,17 +11,19 @@ interface TiltProps {
   rx: number;
   ry: number;
   max?: number;
+  reveal?: boolean;
   children: ReactNode;
 }
 
 export function Tilt({
   as: Tag = "div",
   id,
-  className,
+  className = "",
   style,
   rx,
   ry,
   max = 12,
+  reveal = false,
   children,
 }: TiltProps) {
   const ref = useRef<HTMLDivElement & HTMLElement>(null);
@@ -37,8 +39,33 @@ export function Tilt({
 
     setAngles(rx, ry);
 
-    const mediaQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (mediaQuery?.matches) return;
+    const reducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let observer: IntersectionObserver | undefined;
+    if (reveal) {
+      if (reducedMotion || typeof IntersectionObserver === "undefined") {
+        el.classList.add("in");
+      } else {
+        observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                observer?.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.15 }
+        );
+        observer.observe(el);
+      }
+    }
+
+    if (reducedMotion) {
+      return () => observer?.disconnect();
+    }
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = el.getBoundingClientRect();
@@ -57,17 +84,20 @@ export function Tilt({
     el.addEventListener("pointercancel", onPointerReset);
 
     return () => {
+      observer?.disconnect();
       el.removeEventListener("pointermove", onPointerMove);
       el.removeEventListener("pointerleave", onPointerReset);
       el.removeEventListener("pointercancel", onPointerReset);
     };
-  }, [rx, ry, max]);
+  }, [rx, ry, max, reveal]);
+
+  const classes = [className, reveal ? "rv" : ""].filter(Boolean).join(" ");
 
   return (
     <Tag
       ref={ref}
       id={id}
-      className={className}
+      className={classes}
       style={
         {
           "--rx": `${rx}deg`,
