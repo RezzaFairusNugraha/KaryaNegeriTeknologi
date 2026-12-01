@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Karya Negeri Teknologi
 
-## Getting Started
+Website profil perusahaan **Karya Negeri Teknologi** yang di-porting dari desain acuan [`docs/reference/karyanegeri-landing-v2.html`](docs/reference/karyanegeri-landing-v2.html) ke Next.js (App Router).
 
-First, run the development server:
+## Teknologi
+
+- **Runtime & Package Manager:** Bun (`1.4+`)
+- **Framework:** Next.js (App Router) + React 19
+- **Bahasa:** TypeScript (`strict: true`)
+- **Styling:** Tailwind CSS v4 + CSS custom properties (tema terang saja)
+- **Font:** `Plus Jakarta Sans` melalui `next/font/google` (bobot 500, 600, 700, 800)
+
+## Pengembangan Lokal
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Perintah Pemeriksaan
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+bun run lint
+bun run typecheck
+bun run build
+```
 
-## Learn More
+## Variabel Lingkungan
 
-To learn more about Next.js, take a look at the following resources:
+Salin `.env.example` menjadi `.env.local` bila perlu mengubah nilai bawaan:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+NEXT_PUBLIC_CONTACT_EMAIL=halo@karyanegeri.id
+NEXT_PUBLIC_SITE_URL=https://karyanegeri.id
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_CONTACT_EMAIL`: Alamat email kontak pada bagian **Hubungi kami** (default: `halo@karyanegeri.id`).
+- `NEXT_PUBLIC_SITE_URL`: URL utama situs untuk `metadataBase`, `sitemap.xml`, dan `robots.txt` (default: `https://karyanegeri.id`).
 
-## Deploy on Vercel
+## Struktur Utama
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `app/` — `layout.tsx`, `page.tsx`, `globals.css`, `icon.svg`, `apple-icon.tsx`, `opengraph-image.tsx`, `sitemap.ts`, `robots.ts`
+- `components/` — `Navbar`, `Hero`, `KLogo3D`, `PhoneMockup`, `Reveal`, `Tilt`, dan `sections/`
+- `lib/company.ts` — Satu sumber data perusahaan (nama, status badan usaha, email, URL situs)
+- `lib/content.ts` — Teks statis halaman
+- `public/brand/` — Aset logo SVG
+- `docs/reference/` — File HTML acuan (tidak masuk ke build produksi)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy ke Vercel
+
+1. Hubungkan repositori GitHub `RezzaFairusNugraha/KaryaNegeriTeknologi` di dashboard Vercel.
+2. Vercel otomatis mendeteksi Next.js dan `bun.lock`.
+3. Tambahkan Environment Variables di pengaturan proyek Vercel:
+   - `NEXT_PUBLIC_CONTACT_EMAIL`
+   - `NEXT_PUBLIC_SITE_URL`
+4. Klik **Deploy**.
+
+## TODO
+
+- [ ] Ganti file SVG placeholder di `public/brand/` (`karyanegeri-logo-horizontal.svg`, `karyanegeri-logo-horizontal-gelap.svg`, `karyanegeri-ikon.svg`, `karyanegeri-ikon-persegi.svg`, `karyanegeri-simbol-terang.svg`, `karyanegeri-simbol-gelap.svg`) dengan aset brand final.
+- [ ] Perbarui `NEXT_PUBLIC_CONTACT_EMAIL` di lingkungan produksi setelah email aktif siap digunakan.
+- [ ] Lengkapi data legal perusahaan di `lib/company.ts` setelah dokumen pendirian badan usaha terbit.
+- [ ] Atur `NEXT_PUBLIC_SITE_URL` ke domain resmi setelah domain aktif.
+- [ ] Tambahkan tautan Google Play untuk **Jejak Narik** di `lib/content.ts` dan `components/sections/ProductSection.tsx` setelah aplikasi dirilis.

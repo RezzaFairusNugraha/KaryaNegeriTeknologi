@@ -11,6 +11,9 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const description =
+  "Karya Negeri Teknologi membuat aplikasi yang ringan, jelas, dan mudah dipakai, dimulai dari kebutuhan sehari-hari para pekerja Indonesia.";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -22,8 +25,23 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(company.siteUrl),
   title: company.name,
-  description:
-    "Karya Negeri Teknologi membuat aplikasi yang ringan, jelas, dan mudah dipakai, dimulai dari kebutuhan sehari-hari para pekerja Indonesia.",
+  description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "/",
+    siteName: company.name,
+    title: company.name,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: company.name,
+    description,
+  },
 };
 
 export default function RootLayout({
