@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { company } from "@/lib/company";
 import { navLinks } from "@/lib/content";
 
 export function Navbar() {
@@ -41,10 +40,20 @@ export function Navbar() {
 
   return (
     <nav className="pill" aria-label="Menu utama">
-      <a className="logo" href="#top" onClick={() => setOpen(false)}>
-        <svg width="30" height="30" viewBox="0 0 512 512" aria-hidden="true">
-          <rect width="512" height="512" rx="120" fill="#0B3D35" />
-          <rect x="140" y="120" width="64" height="272" rx="32" fill="#FFFFFF" />
+      <a
+        className="logo"
+        href="#top"
+        aria-label="Karya Negeri Teknologi"
+        onClick={() => setOpen(false)}
+      >
+        <svg
+          width="22"
+          height="24"
+          viewBox="108 100 288 312"
+          aria-hidden="true"
+          className="logo-mark"
+        >
+          <rect x="140" y="120" width="64" height="272" rx="32" fill="#1E7A68" />
           <path
             d="M352 132L262 256L352 380"
             fill="none"
@@ -54,7 +63,7 @@ export function Navbar() {
             strokeLinejoin="round"
           />
         </svg>
-        {company.shortName}
+        <span aria-hidden="true">arya Negeri Teknologi</span>
       </a>
 
       <div className={`links${open ? " open" : ""}`} id="lk">

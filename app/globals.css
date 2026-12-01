@@ -81,14 +81,19 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 2px;
   min-height: 42px;
   font-weight: 800;
-  font-size: 16px;
-  letter-spacing: -0.02em;
+  font-size: 15px;
+  letter-spacing: -0.025em;
   text-decoration: none;
   margin-right: auto;
   white-space: nowrap;
+}
+
+.logo-mark {
+  flex-shrink: 0;
+  transform: translateY(-0.5px);
 }
 
 .links {
@@ -98,9 +103,9 @@
 }
 
 .lk {
-  padding: 9px 14px;
+  padding: 9px 11px;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--muted);
   text-decoration: none;
@@ -299,7 +304,7 @@
 
 .prod {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1.6fr 1fr;
   gap: 16px;
   margin-top: 40px;
 }
@@ -308,43 +313,30 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 32px;
-  padding: 36px;
-  overflow: hidden;
-}
-
-.big-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: 1fr 290px;
   gap: 20px;
-}
-
-.big-info {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.big-info svg {
-  flex-shrink: 0;
+  align-items: center;
+  overflow: hidden;
 }
 
 .big h3 {
   font-size: 28px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  margin-top: 14px;
 }
 
 .big p {
   color: var(--muted);
-  margin-top: 8px;
-  max-width: 46ch;
+  margin-top: 10px;
+  max-width: 40ch;
 }
 
 .chip {
   display: inline-block;
+  margin-top: 20px;
   padding: 6px 14px;
   border-radius: 999px;
   background: var(--soft);
@@ -354,7 +346,6 @@
 }
 
 .jn-stage {
-  margin-top: 36px;
   width: 100%;
 }
 
@@ -362,8 +353,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 12px 0 36px;
-  perspective: 1400px;
+  padding: 6px 0 24px;
+  perspective: 1100px;
   transform-style: preserve-3d;
 }
 
@@ -375,23 +366,23 @@
 .jn-phone-left {
   position: relative;
   z-index: 10;
-  width: 220px;
-  margin-right: -22px;
-  transform: translateY(36px);
+  width: 96px;
+  margin-right: -24px;
+  transform: translateY(20px);
 }
 
 .jn-phone-center {
   position: relative;
   z-index: 20;
-  width: 264px;
+  width: 118px;
 }
 
 .jn-phone-right {
   position: relative;
   z-index: 10;
-  width: 220px;
-  margin-left: -22px;
-  transform: translateY(36px);
+  width: 96px;
+  margin-left: -24px;
+  transform: translateY(20px);
 }
 
 .jn-tilt-left {
@@ -426,7 +417,7 @@
 .jn-phone-depth {
   position: absolute;
   inset: 0;
-  border-radius: 30px;
+  border-radius: 20px;
   background: var(--ink);
 }
 
@@ -434,11 +425,11 @@
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 30px;
-  border: 6px solid var(--ink);
+  border-radius: 20px;
+  border: 4px solid var(--ink);
   background: var(--bg);
   overflow: hidden;
-  box-shadow: 0 32px 48px -24px rgba(11, 61, 53, 0.45);
+  box-shadow: 0 24px 36px -20px rgba(11, 61, 53, 0.45);
 }
 
 .jn-phone-glare {
@@ -459,30 +450,30 @@
 }
 
 .jn-controls {
-  margin-top: 20px;
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
 }
 
 .jn-tabs {
   display: inline-flex;
-  gap: 4px;
-  padding: 4px;
+  gap: 2px;
+  padding: 3px;
   border-radius: 999px;
   background: var(--bg);
   border: 1px solid var(--border);
 }
 
 .jn-tab {
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 30px;
+  padding: 0 10px;
   border-radius: 999px;
   border: 0;
   background: transparent;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   transition: background 0.2s, color 0.2s;
 }
@@ -497,7 +488,7 @@
 }
 
 .jn-caption {
-  font-size: 14px;
+  font-size: 12.5px;
   color: var(--muted);
   margin: 0;
 }
@@ -630,12 +621,8 @@ footer a {
   }
 
   .big {
-    padding: 24px;
-  }
-
-  .big-info {
-    flex-direction: column;
-    gap: 14px;
+    grid-template-columns: 1fr;
+    padding: 28px;
   }
 
   .jn-desktop-phones {
@@ -645,9 +632,9 @@ footer a {
   .jn-mobile-carousel {
     display: flex;
     align-items: center;
-    gap: 16px;
-    margin: 0 -24px;
-    padding: 8px calc(50% - 124px) 24px;
+    gap: 12px;
+    margin: 0 -28px;
+    padding: 8px calc(50% - 76px) 18px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -663,18 +650,18 @@ footer a {
   }
 
   .jn-mobile-main {
-    width: 248px;
+    width: 152px;
   }
 
   .jn-mobile-side {
-    width: 228px;
+    width: 134px;
     transform: scale(0.94);
     opacity: 0.92;
   }
 
   .jn-tab {
     min-height: 44px;
-    padding: 0 16px;
+    padding: 0 14px;
   }
 
   .prod,
@@ -723,6 +710,21 @@ footer a {
 
   .ib {
     display: grid;
+  }
+
+  .logo {
+    font-size: 13.5px;
+    gap: 1px;
+  }
+
+  .logo-mark {
+    width: 19px;
+    height: 21px;
+  }
+
+  .pill .btn.sm {
+    padding: 0 12px;
+    font-size: 13.5px;
   }
 
   footer a {
